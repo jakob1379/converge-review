@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The eligibility check uses the outer `dataset`, and the helper reads the raw request query for Discover (organization_events_stats.py:220, error_upsampling.py:135). The dashboard split runs a rewritten query against `discover`, so the helper's rejection of the outer metrics dataset skips upsampling even for eligible error counts (organization_events_stats.py:362, error_upsampling.py:126).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 71581,
+   "cached_input_tokens": 56569,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 477,
+   "reasoning_output_tokens": 103
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

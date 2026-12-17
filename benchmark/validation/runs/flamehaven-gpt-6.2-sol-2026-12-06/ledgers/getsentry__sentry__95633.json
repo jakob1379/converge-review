@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The arroyo commit callable is invoked from the background _commit_loop thread rather than the consumer/StreamProcessor thread, so KafkaConsumer's unlocked stage_offsets/commit state is accessed concurrently with the main loop and rebalance callbacks.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new background thread invokes the strategy\u2019s commit callback at src/sentry/remote_subscriptions/consumers/queue_consumer.py:287, and the wrapper calls Arroyo\u2019s commit callable directly at src/sentry/remote_subscriptions/consumers/result_consumer.py:252. In the pinned Arroyo 2.28.0, that callable stages and commits offsets synchronously, touching unlocked state that polling and rebalance callbacks also access, so a rebalance can invalidate an in-flight commit and cause replay. [StreamProcessor source](https://github.com/getsentry/arroyo/blob/2.28.0/arroyo/processing/processor.py), [KafkaConsumer source](https://github.com/getsentry/arroyo/blob/2.28.0/arroyo/backends/kafka/consumer.py)",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 346736,
+      "cached_input_tokens": 309642,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2218,
+      "reasoning_output_tokens": 834
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

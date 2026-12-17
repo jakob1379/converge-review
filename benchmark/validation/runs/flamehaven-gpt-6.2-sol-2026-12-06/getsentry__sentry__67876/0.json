@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The new check directly reads `integration.metadata[\"sender\"][\"login\"]` for an active integration with no organization link, and `build_integration` only adds `sender` conditionally (src/sentry/integrations/github/integration.py:492, :503, :376). A missing `sender` raises a `KeyError` that propagates through pipeline dispatch and results in HTTP 500 (src/sentry/pipeline/base.py:196, src/sentry/web/frontend/error_500.py:37).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 258164,
+   "cached_input_tokens": 221487,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1058,
+   "reasoning_output_tokens": 22
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

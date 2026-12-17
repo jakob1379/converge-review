@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "Both remaining cases set cacheHit to false, leaving the true branches unreachable (pkg/services/authz/rbac/service_test.go:341, :367, :388). The stale-cache Check test verifies that a user permission missing from a populated cache is fetched from the store, while the anonymous tests only verify cache population (pkg/services/authz/rbac/service_test.go:947, :826, :1224).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 131783,
+   "cached_input_tokens": 106620,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 789,
+   "reasoning_output_tokens": 297
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

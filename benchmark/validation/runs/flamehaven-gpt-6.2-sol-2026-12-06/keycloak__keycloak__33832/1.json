@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "CryptoIntegration.java:55\u201371 replaces the multiple-provider exception with descending order selection, and DefaultCryptoProvider.java:84, WildFlyElytronProvider.java:77, and FIPS1402Provider.java:115 all return 200, leaving ties to discovery order. The FIPS deployment example is incorrect because Quarkus installs the configured FIPS provider explicitly at startup (KeycloakProcessor.java:715\u2013727, KeycloakRecorder.java:210\u2013215), and CryptoIntegration.java:29\u201334 only auto-detects when no provider has been installed.",
+ "introduced_by_patch": false,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 362871,
+   "cached_input_tokens": 333093,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2173,
+   "reasoning_output_tokens": 555
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

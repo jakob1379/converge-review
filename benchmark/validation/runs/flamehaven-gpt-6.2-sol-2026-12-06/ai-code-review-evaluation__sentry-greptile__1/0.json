@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds an opt-in audit log path that uses OptimizedCursorPaginator with order_by='-datetime' (src/sentry/api/endpoints/organization_auditlogs.py:70, src/sentry/api/endpoints/organization_auditlogs.py:79), and the sort field is a DateTimeField (src/sentry/models/auditlogentry.py:69). On a nonempty first page, cursor creation passes a row to get_item_key, which raises TypeError by rounding the datetime directly (src/sentry/utils/cursors.py:137, src/sentry/api/paginator.py:840), while DateTimePaginator converts it to epoch milliseconds before rounding (src/sentry/api/paginator.py:235).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 122883,
+   "cached_input_tokens": 105686,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 805,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

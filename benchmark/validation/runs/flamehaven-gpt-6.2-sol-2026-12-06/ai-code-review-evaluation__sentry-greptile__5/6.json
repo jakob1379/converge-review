@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch drops the explicit staleTime and retry overrides, reports background fetches as loading, and calls the fetcher without a search argument (static/app/views/explore/hooks/useTraceItemAttributeKeys.tsx:50\u201361). Both memos rerun on every render when explicit projects are supplied (static/app/views/explore/hooks/useTraceItemAttributeKeys.tsx:26\u201342), and the fetcher rebuilds the options for the request and throws a plain Error that drops responseJSON (static/app/views/explore/hooks/useGetTraceItemAttributeKeys.tsx:64\u201385).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 530718,
+   "cached_input_tokens": 494080,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1795,
+   "reasoning_output_tokens": 326
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

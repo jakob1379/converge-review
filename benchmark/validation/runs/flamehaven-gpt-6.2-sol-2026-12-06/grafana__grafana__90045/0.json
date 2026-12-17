@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch passes the same mock.Mock to both stores, so storage calls can match the legacy setup, as shown by the overlapping Create expectations and identical Update expectations (pkg/apiserver/rest/dualwriter_mode3_test.go:30, :51, :310, :331). The read tests check only returned values and errors, and the write tests end without waiting for the legacy goroutine or calling AssertExpectations or AssertNotCalled (pkg/apiserver/rest/dualwriter_mode3_test.go:65, :112, :167, :345; pkg/apiserver/rest/dualwriter_mode3.go:50, :134).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 139760,
+   "cached_input_tokens": 120685,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 691,
+   "reasoning_output_tokens": 62
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

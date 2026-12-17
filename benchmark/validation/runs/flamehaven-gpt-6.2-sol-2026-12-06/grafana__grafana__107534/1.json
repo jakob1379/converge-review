@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "The single target is interpolated once in shardQuerySplitting.ts:52. Each of the four shard subrequests then calls runSplitQuery at shardQuerySplitting.ts:163, which interpolates its target again at querySplitting.ts:299, so shardQuerySplitting.test.ts:112 correctly expects five calls.",
+ "introduced_by_patch": false,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 128661,
+   "cached_input_tokens": 102693,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 642,
+   "reasoning_output_tokens": 91
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

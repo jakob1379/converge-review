@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds a flag-enabled branch that passes empty columns and table data to TableWidgetVisualization, discarding the query rows and loading state (static/app/views/dashboards/widgetCard/chart.tsx:164). The visualization forwards those empty arrays to the grid, so it displays no query results (static/app/views/dashboards/widgets/tableWidget/tableWidgetVisualization.tsx:92).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 99424,
+   "cached_input_tokens": 84783,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 402,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

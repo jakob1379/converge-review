@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch replaces the wrapper around the unified result with the caller\u2019s original objInfo, which Mode3 passes to Legacy.Update in a goroutine that can run after the request ends (pkg/apiserver/rest/dualwriter_mode3.go:139). Playlist legacy storage calls UpdatedObject with its own stored object, so an update that depends on the previous state can produce a different result (pkg/registry/apis/playlist/legacy_storage.go:147).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 119536,
+   "cached_input_tokens": 72241,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 777,
+   "reasoning_output_tokens": 122
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

@@ -1,0 +1,67 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The user-match check reads integration.metadata[\"sender\"][\"login\"] without a guard. Integrations whose metadata lacks a 'sender' key (build_integration only adds it conditionally, and older or pre-existing integrations may not have it) raise a KeyError, which produces an HTTP 500.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new check directly reads `integration.metadata[\"sender\"][\"login\"]` for an active integration with no organization link, and `build_integration` only adds `sender` conditionally (src/sentry/integrations/github/integration.py:492, :503, :376). A missing `sender` raises a `KeyError` that propagates through pipeline dispatch and results in HTTP 500 (src/sentry/pipeline/base.py:196, src/sentry/web/frontend/error_500.py:37).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 258164,
+      "cached_input_tokens": 221487,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1058,
+      "reasoning_output_tokens": 22
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i5",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "safe_urlopen() and get_user_info() (which calls raise_for_status()) are outside exception handling. Network errors or non-2xx responses during the token exchange or user fetch cause an unhandled 500 instead of the error() page.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new OAuth callback calls both helpers outside the response-parsing try block (src/sentry/integrations/github/integration.py:423, src/sentry/integrations/github/integration.py:434). Network exceptions from either request and HTTP 4xx/5xx errors from the user fetch can escape as 500s, while token-exchange HTTP error responses are passed to body parsing (src/sentry/http.py:106, src/sentry/identity/github/provider.py:16).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 129799,
+      "cached_input_tokens": 98719,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 653,
+      "reasoning_output_tokens": 90
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

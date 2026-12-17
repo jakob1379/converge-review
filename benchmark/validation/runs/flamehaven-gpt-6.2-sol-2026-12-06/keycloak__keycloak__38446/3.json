@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The new test submits the recovery code and calls logout() on a fresh helper without calling completeLogin() (BackwardsCompatibilityUserStorageTest.java:255\u2013264). The helper therefore passes a null refresh token and the logout endpoint rejects the request, leaving the session for test teardown to clear (TestAppHelper.java:70\u201374, TestAppHelper.java:104\u2013108, LogoutEndpoint.java:483\u2013486, AbstractKeycloakTest.java:234\u2013242).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 211518,
+   "cached_input_tokens": 169651,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1041,
+   "reasoning_output_tokens": 22
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

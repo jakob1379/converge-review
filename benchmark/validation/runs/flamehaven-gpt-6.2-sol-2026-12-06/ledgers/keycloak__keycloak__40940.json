@@ -1,0 +1,67 @@
+{
+ "findings": [
+  {
+   "issue": "i4",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The three paginated getSubGroupsStream(...) overloads in GroupAdapter (lines 256, 262, 268) still call modelSupplier.get().getSubGroupsStream(...) without a null check. They throw a NullPointerException when the group is deleted concurrently, which is reachable through the GET /admin/realms/{realm}/groups/{id}/children endpoint.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "All three overloads dereference the lazy delegate without a null check (GroupAdapter.java:256, GroupAdapter.java:262, GroupAdapter.java:268), so a concurrent deletion before the lookup can cause a NullPointerException (GroupAdapter.java:299, JpaRealmProvider.java:513). GET /groups/{id}/children calls the four-argument overload directly (GroupResource.java:180), and the patch adds a null check only to getSubGroupsCount() (GroupAdapter.java:275).",
+    "introduced_by_patch": false,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 106503,
+      "cached_input_tokens": 97776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 816,
+      "reasoning_output_tokens": 29
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i5",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The regression test never joins the background reader thread before asserting on caughtExceptions. The assertion runs immediately after deletedAll.set(true), so exceptions from in-flight reads can be missed and the thread can outlive the test.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new regression test starts the reader without retaining its thread handle (GroupTest.java:139\u2013149). It sets `deletedAll` and immediately asserts that `caughtExceptions` is empty without waiting for the reader, so an in-flight read can outlive the test and record an exception after the assertion (GroupTest.java:155\u2013158).",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 80315,
+      "cached_input_tokens": 66410,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 259,
+      "reasoning_output_tokens": 0
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

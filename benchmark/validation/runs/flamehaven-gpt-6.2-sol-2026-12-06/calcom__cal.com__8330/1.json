@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds a `workingHours.find` check that rejects a slot when its UTC start falls outside any range for that weekday, even if it falls inside another (packages/trpc/server/routers/viewer/slots.ts:137). This removes valid slots on split schedules, including when UTC midnight overflow adds a second range to the same weekday (packages/lib/availability.ts:101).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 119153,
+   "cached_input_tokens": 100736,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 668,
+   "reasoning_output_tokens": 26
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch makes both fields optional, so omitting both skips their field-level validators and leaves the presence requirement described in the docstrings unenforced (src/sentry/issues/endpoints/browser_reporting_collector.py:47\u201360). With the collector enabled and the rest of the payload valid, the endpoint accepts the report and returns HTTP 200 (src/sentry/issues/endpoints/browser_reporting_collector.py:109\u2013130).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 94351,
+   "cached_input_tokens": 71591,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 510,
+   "reasoning_output_tokens": 108
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

@@ -1,0 +1,67 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "Ad-hoc filters and template variables are applied more than once per query. applyTemplateVariables is called in runSplitQuery and runShardSplitQuery, and again in DataSourceWithBackend.query() via super.query(). That is twice on the time-split path and three times on the shard path. Because addAdHocFilters/addFilterAsLabelFilter appends filter clauses without deduplication, the filters are duplicated in the LogQL.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The time-split path applies templates and filters at public/app/plugins/datasource/loki/querySplitting.ts:299, and the shard path adds a pass before delegating to it at public/app/plugins/datasource/loki/shardQuerySplitting.ts:52 and :163. Loki's runQuery calls super.query, which reapplies the same filters for a Loki target, yielding two passes for time splitting and three for shard splitting and duplicating pipeline label filters on each pass (public/app/plugins/datasource/loki/datasource.ts:352 and :1127, packages/grafana-runtime/src/utils/DataSourceWithBackend.ts:185, public/app/plugins/datasource/loki/modifyQuery.ts:537).",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 178279,
+      "cached_input_tokens": 132702,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 898,
+      "reasoning_output_tokens": 28
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i4",
+   "path": "shardQuerySplitting.test.ts",
+   "line": null,
+   "severity": "Minor",
+   "claim": "The test assertion at line 112 expects applyTemplateVariables to be called 5 times. runShardSplitQuery interpolates each initial target only once before splitting, and the test has one target, so the expected count should be 1.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "appendix",
+   "verifier": {
+    "verdict": "refuted",
+    "reason": "The single target is interpolated once in shardQuerySplitting.ts:52. Each of the four shard subrequests then calls runSplitQuery at shardQuerySplitting.ts:163, which interpolates its target again at querySplitting.ts:299, so shardQuerySplitting.test.ts:112 correctly expects five calls.",
+    "introduced_by_patch": false,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 128661,
+      "cached_input_tokens": 102693,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 642,
+      "reasoning_output_tokens": 91
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

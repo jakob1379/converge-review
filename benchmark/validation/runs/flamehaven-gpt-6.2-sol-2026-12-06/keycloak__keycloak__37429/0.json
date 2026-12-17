@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch replaces the English message\u2019s {{N}} placeholders with Java MessageFormat syntax (js/apps/account-ui/maven-resources/theme/keycloak.v3/account/messages/messages_en.properties:188). Account UI uses default i18next delimiters and registers no MessageFormat plugin (js/apps/account-ui/src/i18n.ts:25, js/apps/account-ui/src/i18n.ts:45), so the field error displays the raw placeholders and choice expression (js/libs/ui-shared/src/user-profile/utils.ts:78).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 166895,
+   "cached_input_tokens": 143391,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1411,
+   "reasoning_output_tokens": 169
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

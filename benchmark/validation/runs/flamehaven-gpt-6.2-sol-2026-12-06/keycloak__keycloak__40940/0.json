@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "All three overloads dereference the lazy delegate without a null check (GroupAdapter.java:256, GroupAdapter.java:262, GroupAdapter.java:268), so a concurrent deletion before the lookup can cause a NullPointerException (GroupAdapter.java:299, JpaRealmProvider.java:513). GET /groups/{id}/children calls the four-argument overload directly (GroupResource.java:180), and the patch adds a null check only to getSubGroupsCount() (GroupAdapter.java:275).",
+ "introduced_by_patch": false,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 106503,
+   "cached_input_tokens": 97776,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 816,
+   "reasoning_output_tokens": 29
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

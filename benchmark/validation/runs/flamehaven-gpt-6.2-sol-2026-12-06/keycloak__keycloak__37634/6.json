@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "Constants.GRANT_TYPE directly aliases OAuth2Constants.GRANT_TYPE (Constants.java:207). OAuth2GrantType.Context reads the request form with OAuth2Constants.GRANT_TYPE (OAuth2GrantType.java:102), while the grants and TokenManager use Constants.GRANT_TYPE for client-session writes (OAuth2GrantTypeBase.java:109, TokenManager.java:248), matching the encoder's session read (DefaultTokenContextEncoderProvider.java:57).",
+ "introduced_by_patch": true,
+ "impact": "trivial",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 98968,
+   "cached_input_tokens": 74070,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 516,
+   "reasoning_output_tokens": 37
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

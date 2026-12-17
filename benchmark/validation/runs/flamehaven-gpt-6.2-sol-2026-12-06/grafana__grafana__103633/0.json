@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "Check immediately denies a matching permDenialCache hit, while a denial from the ordinary permission cache falls through to a fresh lookup (pkg/services/authz/rbac/service.go:116\u2013139). The patch caches denials from that lookup for 30 seconds, so a subsequent grant can still be denied for the same cache key until the entry expires (pkg/services/authz/rbac/service.go:32,85,153\u2013155).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 130537,
+   "cached_input_tokens": 107321,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 549,
+   "reasoning_output_tokens": 128
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

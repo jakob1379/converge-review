@@ -1,0 +1,222 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "In the AccessTokenContext constructor, the requireNonNull call with the message 'Null rawTokenId not allowed' checks grantType a second time instead of rawTokenId. A null rawTokenId is therefore accepted and gets encoded as '<prefix>:null', or causes a later NPE.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "AccessTokenContext.java:72\u201377 checks grantType twice and stores rawTokenId even when it is null. DefaultTokenContextEncoderProvider.java:114\u2013117 then encodes that value as `<prefix>:null` when the other fields are valid, while normal token issuance supplies a generated ID (TokenManager.java:1053).",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 127386,
+      "cached_input_tokens": 97250,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 747,
+      "reasoning_output_tokens": 223
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i2",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The isAccessTokenId matcher throws StringIndexOutOfBoundsException for prefixes shorter than 5 characters instead of returning false.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "AssertEvents.java:480\u2013483 checks only that splitting on `:` yields two parts before calling `substring(3, 5)` on the prefix. An input such as `abcd:1234` passes that check and throws `StringIndexOutOfBoundsException`.",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 71504,
+      "cached_input_tokens": 57634,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 322,
+      "reasoning_output_tokens": 0
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i3",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The isAccessTokenId matcher extracts the grant shortcut with substring(3, 5). The grant shortcut sits at positions 4-5 of the 2+2+2 prefix, so the correct call is substring(4, 6).",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch adds `isAccessTokenId` with `substring(3, 5)` at AssertEvents.java:483, which reads the last token-type character and the first grant character. The decoder reads the grant shortcut from zero-based indices 4 and 5 with `substring(4, 6)` at DefaultTokenContextEncoderProvider.java:81.",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 59386,
+      "cached_input_tokens": 50944,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 419,
+      "reasoning_output_tokens": 17
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i4",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The isAccessTokenId matcher has inverted logic: it returns false when the extracted value equals the expected grant shortcut, so it rejects correct tokens and accepts wrong grant shortcuts.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "AssertEvents.java:483\u2013484 returns false when the extracted value equals the expected grant shortcut. When the values differ, the test matcher accepts the token ID if its suffix passes the UUID check.",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 71889,
+      "cached_input_tokens": 57656,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 496,
+      "reasoning_output_tokens": 145
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i11",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The Dependabot label 'area/dependencies' does not exist.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "appendix",
+   "verifier": {
+    "verdict": "unverifiable",
+    "reason": "Dependabot references `area/dependencies` in .github/dependabot.yml:12 and .github/dependabot.yml:23, and .github/teams.yml:55 lists it. The check at .github/check-area-labels.sh:6 queries GitHub for the actual labels, so the checkout alone cannot establish whether the label exists there.",
+    "introduced_by_patch": false,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 171317,
+      "cached_input_tokens": 146615,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 76
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i22",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The lazy/hot-deploy refresh paths in getGrantTypeByShortcut (lines 106-137) add entries without the duplicate-shortcut check that postInit performs, so a custom grant can overwrite an existing shortcut mapping.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "Startup checks for duplicate shortcuts by comparing the map sizes (DefaultTokenContextEncoderProviderFactory.java:81), but the refresh in getShortcutByGrantType uses an unchecked put that lets a newly deployed grant replace an existing shortcut mapping (DefaultTokenContextEncoderProviderFactory.java:106-115). The reverse refresh also uses an unchecked put on a cache miss, and subsequent lookups return the overwritten grant for previously issued token IDs (DefaultTokenContextEncoderProviderFactory.java:121-136, DefaultTokenContextEncoderProvider.java:91-96).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 180302,
+      "cached_input_tokens": 153108,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 927,
+      "reasoning_output_tokens": 280
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i28",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "Constants.GRANT_TYPE is a pure alias of OAuth2Constants.GRANT_TYPE, and the patch uses both inconsistently: OAuth2GrantType.Context reads OAuth2Constants.GRANT_TYPE, while grants and TokenManager write Constants.GRANT_TYPE.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "Constants.GRANT_TYPE directly aliases OAuth2Constants.GRANT_TYPE (Constants.java:207). OAuth2GrantType.Context reads the request form with OAuth2Constants.GRANT_TYPE (OAuth2GrantType.java:102), while the grants and TokenManager use Constants.GRANT_TYPE for client-session writes (OAuth2GrantTypeBase.java:109, TokenManager.java:248), matching the encoder's session read (DefaultTokenContextEncoderProvider.java:57).",
+    "introduced_by_patch": true,
+    "impact": "trivial",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 98968,
+      "cached_input_tokens": 74070,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 516,
+      "reasoning_output_tokens": 37
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

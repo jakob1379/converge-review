@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "The truthiness check skips numeric zero in src/sentry/testutils/factories.py:353. Zero is outside the valid range for client error sampling, which is 0 < rate <= 1 in src/sentry/event_manager.py:786.",
+ "introduced_by_patch": false,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 121819,
+   "cached_input_tokens": 114635,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 675,
+   "reasoning_output_tokens": 81
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

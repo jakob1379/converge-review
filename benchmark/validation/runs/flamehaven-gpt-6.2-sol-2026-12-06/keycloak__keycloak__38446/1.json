@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The new lookup prefers the user-storage credential (RecoveryAuthnCodesUtils.java:56), and the authenticator passes its ID to removeStoredCredentialById when allCodesUsed is true (RecoveryAuthnCodesFormAuthenticator.java:80\u201387), but that method only targets Keycloak's local or federated store (UserCredentialManager.java:114\u2013116,298\u2013304). If the user-storage validator rejects a code and the stored credential validates it, the authenticator still checks the user-storage credential for exhaustion (UserCredentialManager.java:66\u201379, RecoveryAuthnCodesCredentialProvider.java:99\u2013112, RecoveryAuthnCodesFormAuthenticator.java:80\u201390).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 146739,
+   "cached_input_tokens": 115277,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 737,
+   "reasoning_output_tokens": 41
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

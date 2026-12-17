@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch routes per-group resources through getOrCreateResource(), which leaves their type unset (AdminPermissionsSchema.java:109, AdminPermissionsSchema.java:121), while schema initialization explicitly types the all-groups resource (AdminPermissionsSchema.java:274). The new lookup requires a stored type of Groups, so it skips those per-group resources when collecting group IDs for member visibility (GroupPermissionsV2.java:121, ResourceEntity.java:64).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 199806,
+   "cached_input_tokens": 171816,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1284,
+   "reasoning_output_tokens": 15
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

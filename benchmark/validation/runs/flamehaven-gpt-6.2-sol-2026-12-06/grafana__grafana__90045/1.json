@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds a successful Delete observation that passes the object name at pkg/apiserver/rest/dualwriter_mode3.go:106, creating a distinct histogram label set per distinct name through the kind label defined at pkg/apiserver/rest/metrics.go:23 and populated at pkg/apiserver/rest/metrics.go:61. Mode 1 has the same issue in its legacy histogram at pkg/apiserver/rest/dualwriter_mode1.go:155 and uses options.Kind for its storage histogram at pkg/apiserver/rest/dualwriter_mode1.go:162.",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 89517,
+   "cached_input_tokens": 75755,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 620,
+   "reasoning_output_tokens": 21
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

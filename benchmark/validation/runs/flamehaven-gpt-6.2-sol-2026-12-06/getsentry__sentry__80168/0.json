@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The packet gives `group_2` a value of `10`, but the expected occurrence is built with `6` (tests/sentry/workflow_engine/processors/test_detector.py:177 and :191). The mock builder ignores `value` when constructing both the occurrence and event data, so the assertions cannot detect the mismatch (tests/sentry/workflow_engine/processors/test_detector.py:244).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 69514,
+   "cached_input_tokens": 57574,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 369,
+   "reasoning_output_tokens": 17
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "Cursor parsing accepts `0:-5:0` (src/sentry/utils/cursors.py:59), and the patch enables advanced pagination for audit log requests that pass the gate (src/sentry/api/endpoints/organization_auditlogs.py:70-82). The new branch uses `-5` as the queryset slice start (src/sentry/api/paginator.py:876-882), so Django raises a ValueError that escapes paginate() and becomes HTTP 500 (src/sentry/api/base.py:540, src/sentry/api/base.py:328).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 277901,
+   "cached_input_tokens": 245355,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1075,
+   "reasoning_output_tokens": 90
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

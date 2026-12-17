@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds a positional zip of `error_ids` and `events.values()` in src/sentry/replays/endpoints/project_replay_summarize_breadcrumbs.py:118. `get_multi()` deduplicates IDs and appends cache hits after fetched entries (src/sentry/nodestore/base.py:184,205), and the Django backend omits missing rows (src/sentry/nodestore/django/backend.py:49), so a later event can be assigned an earlier ID.",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 274692,
+   "cached_input_tokens": 243245,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1136,
+   "reasoning_output_tokens": 82
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

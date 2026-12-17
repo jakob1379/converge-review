@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The flusher creates SpawnProcess objects through the spawn context (src/sentry/spans/consumers/process/flusher.py:53 and src/sentry/spans/consumers/process/flusher.py:105), so the multiprocessing.Process check in join() is false and skips terminate() (src/sentry/spans/consumers/process/flusher.py:346). The patch extends the existing faulty check to multiple workers, allowing a stuck worker to outlive the join deadline (src/sentry/spans/consumers/process/flusher.py:337).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 127985,
+   "cached_input_tokens": 113061,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 883,
+   "reasoning_output_tokens": 221
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

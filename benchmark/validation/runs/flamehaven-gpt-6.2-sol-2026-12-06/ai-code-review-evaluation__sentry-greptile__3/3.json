@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch registers `upsampled_count()` with a direct `sum(sample_weight)` and leaves `private` at its public default (`src/sentry/search/events/datasets/discover.py:1041`, `src/sentry/search/events/fields.py:1310`). The events API passes user-selected fields directly to the query builder, so callers can bypass the stats eligibility checks and invoke the aggregate on Transactions, which shares the Discover function registry and lacks `sample_weight` (`src/sentry/api/endpoints/organization_events.py:319`, `src/sentry/search/events/builder/discover.py:65`, `src/sentry/api/helpers/error_upsampling.py:103`).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 207583,
+   "cached_input_tokens": 181355,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1381,
+   "reasoning_output_tokens": 58
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

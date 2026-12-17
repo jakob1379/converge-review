@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "The patch adds truthiness checks in both validators. With age=0 and a positive timestamp, validate_age still rejects the report, while an otherwise valid report with both values set to 0 passes (src/sentry/issues/endpoints/browser_reporting_collector.py:47-60).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 138831,
+   "cached_input_tokens": 111609,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 564,
+   "reasoning_output_tokens": 110
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

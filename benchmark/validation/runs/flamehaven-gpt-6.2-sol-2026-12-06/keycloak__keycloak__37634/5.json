@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "Startup checks for duplicate shortcuts by comparing the map sizes (DefaultTokenContextEncoderProviderFactory.java:81), but the refresh in getShortcutByGrantType uses an unchecked put that lets a newly deployed grant replace an existing shortcut mapping (DefaultTokenContextEncoderProviderFactory.java:106-115). The reverse refresh also uses an unchecked put on a cache miss, and subsequent lookups return the overwritten grant for previously issued token IDs (DefaultTokenContextEncoderProviderFactory.java:121-136, DefaultTokenContextEncoderProvider.java:91-96).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 180302,
+   "cached_input_tokens": 153108,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 927,
+   "reasoning_output_tokens": 280
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

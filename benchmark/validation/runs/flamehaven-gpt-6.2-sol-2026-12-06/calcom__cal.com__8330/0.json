@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds a working-hours check that computes both `start` and `end` from `slotStartTime` (packages/trpc/server/routers/viewer/slots.ts:141\u2013142). The comparison at packages/trpc/server/routers/viewer/slots.ts:143 therefore lets a slot pass this check when it starts within working hours and ends after `workingHour.endTime`.",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 84972,
+   "cached_input_tokens": 74496,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 425,
+   "reasoning_output_tokens": 37
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

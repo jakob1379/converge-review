@@ -1,0 +1,160 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The requireManageMembers() Javadoc references canManage() when it should reference canManageMembership(GroupModel).",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "appendix",
+   "verifier": {
+    "verdict": "refuted",
+    "reason": "The Javadoc for requireManageMembers(GroupModel) already links to canManageMembership(GroupModel) at GroupPermissionEvaluator.java:133. The implementation checks canManageMembers(GroupModel) at GroupPermissions.java:377.",
+    "introduced_by_patch": false,
+    "impact": "trivial",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 71229,
+      "cached_input_tokens": 50586,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 465,
+      "reasoning_output_tokens": 97
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i4",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "GroupPermissionsV2.getGroupIdsWithViewPermission() passes groupResource.getId() to hasPermission() and adds it to the result. That is the authorization resource ID, not the group ID (groupResource.getName()). hasPermission() resolves by name, so the per-group lookup fails, and the returned IDs do not match group IDs used in user filtering and counts.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "GroupPermissionsV2.java:122\u2013123 passes and returns the authorization resource ID, so the name lookup at GroupPermissionsV2.java:141 misses the per-group resource named with the actual group ID (AdminPermissionsSchema.java:121,185). User counts and search filters match actual group membership IDs (JpaUserProvider.java:655,1070), so this can omit users the admin has permission to view.",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 120802,
+      "cached_input_tokens": 103132,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1052,
+      "reasoning_output_tokens": 86
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i5",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "Per-group resources are created without a type, because getOrCreateResource() never calls setType. As a result, findByType(server, 'Groups', ...) returns only the all-groups type resource and not the per-group resources.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch routes per-group resources through getOrCreateResource(), which leaves their type unset (AdminPermissionsSchema.java:109, AdminPermissionsSchema.java:121), while schema initialization explicitly types the all-groups resource (AdminPermissionsSchema.java:274). The new lookup requires a stored type of Groups, so it skips those per-group resources when collecting group IDs for member visibility (GroupPermissionsV2.java:121, ResourceEntity.java:64).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 199806,
+      "cached_input_tokens": 171816,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1284,
+      "reasoning_output_tokens": 15
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i9",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "GroupPermissionsV2.canManage() (no-arg) falls back to hasPermission(null, VIEW, MANAGE). An admin with only all-groups VIEW permission therefore passes requireManage(). This lets them create top-level groups and move groups to top level in GroupsResource.addTopLevelGroup, which is guarded only by requireManage().",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch adds a no-argument canManage() that accepts either VIEW or MANAGE on the all-groups resource (GroupPermissionsV2.java:65\u201370, 141\u2013159). The inherited requireManage() delegates to that method and is the sole authorization check before addTopLevelGroup creates a group or moves an existing group to the top level (GroupPermissions.java:279\u2013282, GroupsResource.java:180\u2013203).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 131210,
+      "cached_input_tokens": 95878,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1042,
+      "reasoning_output_tokens": 64
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i22",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "No migration adds the Groups type resource and the new scopes to realms whose admin-permissions client already exists, because init() returns early in that case.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch adds Groups and its scopes in AdminPermissionsSchema.java:68\u201389, but init() returns for an existing admin-permissions client at AdminPermissionsSchema.java:246\u2013252, before persisting schema scopes and type resources at AdminPermissionsSchema.java:261\u2013278. No registered migration backfills them, so permission creation in those realms fails when it looks up a new scope at AdminPermissionsSchema.java:229\u2013234.",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 250882,
+      "cached_input_tokens": 210679,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1355,
+      "reasoning_output_tokens": 139
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

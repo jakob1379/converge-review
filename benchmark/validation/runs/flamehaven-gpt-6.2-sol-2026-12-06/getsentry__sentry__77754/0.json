@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "`to_dict()` preserves `queued` as a `datetime` (src/sentry/integrations/services/assignment_source.py:18,28). The enqueue call uses the configured Celery serializer, pickle, which supports `datetime` values (src/sentry/integrations/utils/sync.py:136, src/sentry/conf/server.py:739).",
+ "introduced_by_patch": false,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 118875,
+   "cached_input_tokens": 95970,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 749,
+   "reasoning_output_tokens": 53
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

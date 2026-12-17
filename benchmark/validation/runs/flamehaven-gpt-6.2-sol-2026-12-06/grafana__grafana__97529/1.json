@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "Search and handleEvent both call getOrCreateIndex, where a cache miss starts a build without per-key coordination (pkg/storage/unified/resource/search.go:148, pkg/storage/unified/resource/search.go:237, pkg/storage/unified/resource/search.go:292). BuildIndex now locks only the final cache assignment, so overlapping successful builds leave only the last index tracked and overlapping file-backed builds can attempt creation in the same directory (pkg/storage/unified/search/bleve.go:96, pkg/storage/unified/search/bleve.go:137).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 92980,
+   "cached_input_tokens": 79013,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 748,
+   "reasoning_output_tokens": 97
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

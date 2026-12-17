@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "When `updateCredential` returns true, the helper skips the provider call that would delete the existing stored recovery-code credential (CredentialHelper.java:125, RecoveryAuthnCodesCredentialProvider.java:39). If user storage rejects an old code, validation falls through to the local provider, which still accepts the next unused code from the retained credential (UserCredentialManager.java:70, UserCredentialManager.java:76, UserCredentialManager.java:271, RecoveryAuthnCodesCredentialProvider.java:101).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 176577,
+   "cached_input_tokens": 150108,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 601,
+   "reasoning_output_tokens": 37
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

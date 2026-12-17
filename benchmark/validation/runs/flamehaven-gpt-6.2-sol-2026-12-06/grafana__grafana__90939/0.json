@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "GetWebAssets checks the cache before acquiring the patch\u2019s new write lock and never checks it again under that lock (pkg/api/webassets/webassets.go:41\u201349). Callers that all observe a cold cache each reload and decode assets-manifest.json in turn, then overwrite the cache (pkg/api/webassets/webassets.go:60\u201369, pkg/api/webassets/webassets.go:104\u2013107).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 80586,
+   "cached_input_tokens": 58801,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 336,
+   "reasoning_output_tokens": 23
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

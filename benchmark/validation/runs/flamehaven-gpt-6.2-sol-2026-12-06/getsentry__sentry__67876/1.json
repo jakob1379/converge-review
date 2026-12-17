@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The new OAuth callback calls both helpers outside the response-parsing try block (src/sentry/integrations/github/integration.py:423, src/sentry/integrations/github/integration.py:434). Network exceptions from either request and HTTP 4xx/5xx errors from the user fetch can escape as 500s, while token-exchange HTTP error responses are passed to body parsing (src/sentry/http.py:106, src/sentry/identity/github/provider.py:16).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 129799,
+   "cached_input_tokens": 98719,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 653,
+   "reasoning_output_tokens": 90
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

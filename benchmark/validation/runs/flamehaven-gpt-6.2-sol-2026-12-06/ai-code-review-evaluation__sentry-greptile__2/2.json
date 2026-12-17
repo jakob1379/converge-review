@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "The gate at src/sentry/api/endpoints/organization_auditlogs.py:71 reads the stored member flag copied at src/sentry/organizations/services/organization/serial.py:47. Before the handler runs, the audit-log permission requires org:write or active superuser status (src/sentry/api/bases/organization.py:110\u2013124,296), so ordinary members, whose role lacks org:write (src/sentry/conf/server.py:2169\u20132184), cannot reach the paginator.",
+ "introduced_by_patch": false,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 193211,
+   "cached_input_tokens": 169030,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1381,
+   "reasoning_output_tokens": 407
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

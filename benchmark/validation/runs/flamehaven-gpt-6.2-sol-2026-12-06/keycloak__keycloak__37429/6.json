@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "VerifyMessageProperties.java:92\u2013111 compares normalized strings and can flag changes such as removal of a nonempty HTML comment, while [OWASP's HtmlChangeListener](https://raw.githubusercontent.com/OWASP/java-html-sanitizer/release-20240325.1/owasp-java-html-sanitizer/src/main/java/org/owasp/html/HtmlChangeListener.java) reports only discarded tags and attributes. The commons-text dependency in misc/theme-verifier/pom.xml:82 also decodes entities before policy selection and anchor checks (VerifyMessageProperties.java:84\u201391,130).",
+ "introduced_by_patch": false,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 168586,
+   "cached_input_tokens": 132898,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1230,
+   "reasoning_output_tokens": 328
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

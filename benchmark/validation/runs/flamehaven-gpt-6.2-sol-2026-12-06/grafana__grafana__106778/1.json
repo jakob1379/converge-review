@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "public/app/features/alerting/unified/hooks/useIsRuleEditable.ts:23 calls the discovery query without skipping it, before the first check of `rule` at line 27 and the early return at line 43. The patch exposes this existing behavior in Grafana list rows by omitting the ruler rule at public/app/features/alerting/unified/rule-list/GrafanaRuleListItem.tsx:47 while the abilities hook still forwards it at public/app/features/alerting/unified/hooks/useAbilities.ts:237.",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 145289,
+   "cached_input_tokens": 126948,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 683,
+   "reasoning_output_tokens": 32
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

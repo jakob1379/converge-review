@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "With optimized_pagination=true, the patch selects OptimizedCursorPaginator ordered by -datetime for superusers or members with global access (src/sentry/api/endpoints/organization_auditlogs.py:70\u201382), and AuditLogEntry.datetime is a DateTimeField (src/sentry/models/auditlogentry.py:69). Cursor construction rounds the raw datetime on every non-empty result set in that branch, raising TypeError and producing HTTP 500 (src/sentry/utils/cursors.py:197, src/sentry/api/paginator.py:838\u2013840, src/sentry/api/base.py:328).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 272080,
+   "cached_input_tokens": 230905,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1047,
+   "reasoning_output_tokens": 27
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

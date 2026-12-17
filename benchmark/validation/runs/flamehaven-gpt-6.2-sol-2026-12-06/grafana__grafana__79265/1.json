@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "tagDeviceUI caches the device ID before calling CreateOrUpdateDevice and leaves the entry in place when the store returns the newly introduced ErrDeviceLimitReached (pkg/services/anonymous/anonimpl/impl.go:87\u201395, pkg/services/anonymous/anonimpl/anonstore/database.go:95\u2013116). Until the 29-minute entry expires, requests with the same device ID hit the cache, TagDevice returns nil, and Authenticate grants anonymous access (pkg/services/anonymous/anonimpl/impl.go:42, :83\u201385, :144\u2013150, pkg/services/anonymous/anonimpl/client.go:44\u201358).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 128282,
+   "cached_input_tokens": 114224,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 494,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

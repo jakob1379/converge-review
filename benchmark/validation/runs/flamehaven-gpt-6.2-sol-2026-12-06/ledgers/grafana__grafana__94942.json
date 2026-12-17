@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "issue": "i4",
+   "path": "pkg/expr/sql/db.go",
+   "line": null,
+   "severity": "Minor",
+   "claim": "TablesList now uses the stub NewInMemoryDB(), whose RunCommands returns a generic 'not implemented' error. Upstream code reports this as 'invalid SQL' / sql-invalid-sql, so valid SQL expressions fail with a validation error instead of an explicit 'disabled' error.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "With ExpressionParser off, the legacy SQL path bypasses the disabled check in pkg/expr/reader.go:131 and calls NewSQLCommand via pkg/expr/nodes.go:160 and pkg/expr/sql_command.go:68. TablesList now calls the stub RunCommands, which always returns \"not implemented\", so even valid SQL receives sql-invalid-sql (pkg/expr/sql/parser.go:23, pkg/expr/sql/db.go:16, pkg/expr/sql_command.go:33).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 224718,
+      "cached_input_tokens": 195304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 801,
+      "reasoning_output_tokens": 22
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

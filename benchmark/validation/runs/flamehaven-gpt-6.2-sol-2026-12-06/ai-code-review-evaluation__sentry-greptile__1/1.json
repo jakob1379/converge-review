@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "A legacy organization API key scoped to org:write can pass the audit permission with member set to None (src/sentry/api/authentication.py:272, src/sentry/auth/access.py:1183, src/sentry/api/bases/organization.py:111). The new check raises AttributeError for that caller even when optimized pagination is disabled, while a true is_superuser value short-circuits the dereference (src/sentry/api/endpoints/organization_auditlogs.py:71).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 305034,
+   "cached_input_tokens": 269530,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1840,
+   "reasoning_output_tokens": 147
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

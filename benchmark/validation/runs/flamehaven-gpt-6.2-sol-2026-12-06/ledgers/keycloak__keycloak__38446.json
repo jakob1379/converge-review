@@ -1,0 +1,129 @@
+{
+ "findings": [
+  {
+   "issue": "i2",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "Core Keycloak does not enforce single use for recovery codes stored through the generic user-storage path. It leaves consuming a used code entirely to the user-storage provider, with no guidance.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch routes recovery-code enrollment through the user-storage updater (CredentialHelper.java:125), and core accepts the provider\u2019s validation result without consuming the code (UserCredentialManager.java:270). The validator SPI gives no consumption guidance (CredentialInputValidator.java:34), and the patched test provider accepts matching codes without removing them (BackwardsCompatibilityUserStorage.java:340).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 109792,
+      "cached_input_tokens": 87817,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 872,
+      "reasoning_output_tokens": 162
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i5",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "RecoveryAuthnCodesFormAuthenticator takes the credential returned by getCredential(), which may come from user storage, makes the allCodesUsed decision on it, and calls removeStoredCredentialById(). That method only removes local/fed-storage credentials, so the provider's copy is not removed. When local and federated credentials both exist, the authenticator inspects or removes a different credential from the one that validated.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new lookup prefers the user-storage credential (RecoveryAuthnCodesUtils.java:56), and the authenticator passes its ID to removeStoredCredentialById when allCodesUsed is true (RecoveryAuthnCodesFormAuthenticator.java:80\u201387), but that method only targets Keycloak's local or federated store (UserCredentialManager.java:114\u2013116,298\u2013304). If the user-storage validator rejects a code and the stored credential validates it, the authenticator still checks the user-storage credential for exhaustion (UserCredentialManager.java:66\u201379, RecoveryAuthnCodesCredentialProvider.java:99\u2013112, RecoveryAuthnCodesFormAuthenticator.java:80\u201390).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 146739,
+      "cached_input_tokens": 115277,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 737,
+      "reasoning_output_tokens": 41
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i18",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "When createRecoveryCodesCredential stores codes in user storage (updateCredential returns true), it returns without calling recoveryCodeCredentialProvider.createCredential(), so existing local recovery-code credentials are not deleted and old codes remain valid.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "When `updateCredential` returns true, the helper skips the provider call that would delete the existing stored recovery-code credential (CredentialHelper.java:125, RecoveryAuthnCodesCredentialProvider.java:39). If user storage rejects an old code, validation falls through to the local provider, which still accepts the next unused code from the retained credential (UserCredentialManager.java:70, UserCredentialManager.java:76, UserCredentialManager.java:271, RecoveryAuthnCodesCredentialProvider.java:101).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 176577,
+      "cached_input_tokens": 150108,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 601,
+      "reasoning_output_tokens": 37
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i22",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The test calls TestAppHelper.logout(), which relies on a refreshToken set by completeLogin(), but never calls completeLogin() after submitting the recovery code, so logout may be a no-op and leave sessions behind.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The new test submits the recovery code and calls logout() on a fresh helper without calling completeLogin() (BackwardsCompatibilityUserStorageTest.java:255\u2013264). The helper therefore passes a null refresh token and the logout endpoint rejects the request, leaving the session for test teardown to clear (TestAppHelper.java:70\u201374, TestAppHelper.java:104\u2013108, LogoutEndpoint.java:483\u2013486, AbstractKeycloakTest.java:234\u2013242).",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 211518,
+      "cached_input_tokens": 169651,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1041,
+      "reasoning_output_tokens": 22
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

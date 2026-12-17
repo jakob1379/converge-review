@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The new Init error branch returns (nil, err) and skips both lifecycle.Stop and context cancellation (pkg/storage/unified/resource/server.go:258, pkg/storage/unified/resource/server.go:320). Init now starts search before initWatcher, so a later watcher failure leaves the search goroutine running on context.Background() and the SQL poller waiting for backend shutdown (pkg/storage/unified/resource/server.go:303, pkg/storage/unified/resource/search.go:201, pkg/storage/unified/sql/backend.go:119, pkg/storage/unified/sql/backend.go:564).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 119304,
+   "cached_input_tokens": 103967,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 687,
+   "reasoning_output_tokens": 72
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

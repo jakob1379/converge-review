@@ -1,0 +1,129 @@
+{
+ "findings": [
+  {
+   "issue": "i3",
+   "path": "factories.py",
+   "line": null,
+   "severity": "Minor",
+   "claim": "_set_sample_rate_from_error_sampling in factories.py checks `if client_sample_rate:`. A valid client_sample_rate of 0 or 0.0 is therefore falsy and never set as sample_rate.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "appendix",
+   "verifier": {
+    "verdict": "refuted",
+    "reason": "The truthiness check skips numeric zero in src/sentry/testutils/factories.py:353. Zero is outside the valid range for client error sampling, which is 0 < rate <= 1 in src/sentry/event_manager.py:786.",
+    "introduced_by_patch": false,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 121819,
+      "cached_input_tokens": 114635,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 675,
+      "reasoning_output_tokens": 81
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i12",
+   "path": "organization_events_stats.py",
+   "line": null,
+   "severity": "Minor",
+   "claim": "In OrganizationEventsStatsEndpoint._get_event_stats, upsampling eligibility is computed from the outer `dataset` and raw request query instead of `scoped_dataset` and the executed query. As a result, dashboard-split subqueries (e.g. discover when the outer dataset is metrics) are not upsampled or are upsampled incorrectly.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The eligibility check uses the outer `dataset`, and the helper reads the raw request query for Discover (organization_events_stats.py:220, error_upsampling.py:135). The dashboard split runs a rewritten query against `discover`, so the helper's rejection of the outer metrics dataset skips upsampling even for eligible error counts (organization_events_stats.py:362, error_upsampling.py:126).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 71581,
+      "cached_input_tokens": 56569,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 477,
+      "reasoning_output_tokens": 103
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i17",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "The test creates the organization with Organization.objects.create(name='test-org') instead of self.create_organization(), contrary to the repo's CLAUDE.md factory rule.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch adds `Organization.objects.create(name=\"test-org\")` in `tests/sentry/api/helpers/test_error_upsampling.py:21`. `CLAUDE.md:322` requires factories for test data and demonstrates `self.create_organization()` at `CLAUDE.md:341`.",
+    "introduced_by_patch": true,
+    "impact": "trivial",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 85296,
+      "cached_input_tokens": 65496,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 426,
+      "reasoning_output_tokens": 0
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i18",
+   "path": "discover.py",
+   "line": null,
+   "severity": "Minor",
+   "claim": "upsampled_count in discover.py is not marked private=True. It is therefore exposed as a public Discover function that can bypass the allowlist and error-query checks and reference sample_weight on datasets without that column.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "The patch registers `upsampled_count()` with a direct `sum(sample_weight)` and leaves `private` at its public default (`src/sentry/search/events/datasets/discover.py:1041`, `src/sentry/search/events/fields.py:1310`). The events API passes user-selected fields directly to the query builder, so callers can bypass the stats eligibility checks and invoke the aggregate on Transactions, which shares the Discover function registry and lacks `sample_weight` (`src/sentry/api/endpoints/organization_events.py:319`, `src/sentry/search/events/builder/discover.py:65`, `src/sentry/api/helpers/error_upsampling.py:103`).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 207583,
+      "cached_input_tokens": 181355,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1381,
+      "reasoning_output_tokens": 58
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

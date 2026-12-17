@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch replaces SADD and SSCAN with ZADD and ZSCAN under the same span-buf:s:* prefix, with no migration or fallback (src/sentry/spans/buffer.py:196, src/sentry/spans/buffer.py:434). During a rolling deploy, ZSCAN against a legacy SET returns WRONGTYPE and aborts the flush, so buffered spans can expire before being emitted (src/sentry/spans/buffer.py:365, src/sentry/spans/buffer.py:437, src/sentry/scripts/spans/add-buffer.lua:56).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 96922,
+   "cached_input_tokens": 71812,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 467,
+   "reasoning_output_tokens": 37
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

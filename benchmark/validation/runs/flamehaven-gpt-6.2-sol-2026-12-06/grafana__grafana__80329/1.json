@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds error-level logs that include the full annotation ID slice for each successful fetch (pkg/services/annotations/annotationsimpl/xorm_store.go:534 and pkg/services/annotations/annotationsimpl/xorm_store.go:554). The fetch limit comes from the configurable batch size, so a batch with thousands of IDs can produce a single large log line (pkg/services/annotations/annotationsimpl/xorm_store.go:549 and pkg/setting/setting.go:710).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 123618,
+   "cached_input_tokens": 111052,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 584,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

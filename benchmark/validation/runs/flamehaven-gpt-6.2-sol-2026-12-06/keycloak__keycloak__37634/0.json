@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "AccessTokenContext.java:72\u201377 checks grantType twice and stores rawTokenId even when it is null. DefaultTokenContextEncoderProvider.java:114\u2013117 then encodes that value as `<prefix>:null` when the other fields are valid, while normal token issuance supplies a generated ID (TokenManager.java:1053).",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 127386,
+   "cached_input_tokens": 97250,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 747,
+   "reasoning_output_tokens": 223
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

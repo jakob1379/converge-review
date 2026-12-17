@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "If the deadline has expired at the start of an iteration, the new `break` exits `SpanFlusher.join()` before it reaches the wait or `terminate()` for the current and remaining workers (src/sentry/spans/consumers/process/flusher.py:337\u2013347). A worker still waiting on a Kafka produce future can therefore remain alive after `join()` returns (src/sentry/spans/consumers/process/flusher.py:199\u2013201).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 163586,
+   "cached_input_tokens": 132142,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 951,
+   "reasoning_output_tokens": 217
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

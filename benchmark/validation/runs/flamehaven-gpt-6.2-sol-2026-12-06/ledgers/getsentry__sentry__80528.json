@@ -1,0 +1,36 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": "incident_occurrence.py",
+   "line": null,
+   "severity": "Minor",
+   "claim": "get_monitor_environment_context() in incident_occurrence.py copies the monitor config and replaces schedule_type with its human-readable display value, but returns monitor_environment.monitor.config (the original, line 168) instead of the modified copy. The schedule_type transformation therefore never reaches the event context.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "incident_occurrence.py:160\u2013162 converts schedule_type on a copy, but incident_occurrence.py:168 returns the original config, so the event context at incident_occurrence.py:89 receives the raw value. The patch moves this behavior unchanged from the pre-patch mark_failed.py:327\u2013336.",
+    "introduced_by_patch": false,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 90168,
+      "cached_input_tokens": 79953,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 561,
+      "reasoning_output_tokens": 52
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "AssertEvents.java:480\u2013483 checks only that splitting on `:` yields two parts before calling `substring(3, 5)` on the prefix. An input such as `abcd:1234` passes that check and throws `StringIndexOutOfBoundsException`.",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 71504,
+   "cached_input_tokens": 57634,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 322,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

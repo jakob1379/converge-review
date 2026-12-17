@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "In tests/sentry/workflow_engine/processors/test_detector.py:206, the multi-group test uses `assert_has_calls` with `any_order=True` and leaves the total call count unchecked. A duplicate Kafka publish passes as long as both expected calls are present.",
+ "introduced_by_patch": true,
+ "impact": "worth-fixing",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 67868,
+   "cached_input_tokens": 48632,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 372,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

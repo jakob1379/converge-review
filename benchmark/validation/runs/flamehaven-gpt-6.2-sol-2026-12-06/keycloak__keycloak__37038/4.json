@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch adds Groups and its scopes in AdminPermissionsSchema.java:68\u201389, but init() returns for an existing admin-permissions client at AdminPermissionsSchema.java:246\u2013252, before persisting schema scopes and type resources at AdminPermissionsSchema.java:261\u2013278. No registered migration backfills them, so permission creation in those realms fails when it looks up a new scope at AdminPermissionsSchema.java:229\u2013234.",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 250882,
+   "cached_input_tokens": 210679,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1355,
+   "reasoning_output_tokens": 139
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

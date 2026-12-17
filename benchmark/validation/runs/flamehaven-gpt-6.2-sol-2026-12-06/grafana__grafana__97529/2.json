@@ -1,0 +1,20 @@
+{
+ "verdict": "refuted",
+ "reason": "The Wire provider skips local Init in gRPC mode (pkg/server/wire.go:212, pkg/storage/unified/client.go:78). The patch does make local SQL startup wait for DB initialization and any enabled search initialization on a deadline-free context derived from context.Background(), and propagates initialization errors to startup (pkg/storage/unified/client.go:101, pkg/storage/unified/sql/server.go:59, pkg/storage/unified/resource/server.go:229, pkg/storage/unified/resource/server.go:258, pkg/storage/unified/resource/server.go:293).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 239290,
+   "cached_input_tokens": 196778,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1527,
+   "reasoning_output_tokens": 287
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The patch routes recovery-code enrollment through the user-storage updater (CredentialHelper.java:125), and core accepts the provider\u2019s validation result without consuming the code (UserCredentialManager.java:270). The validator SPI gives no consumption guidance (CredentialInputValidator.java:34), and the patched test provider accepts matching codes without removing them (BackwardsCompatibilityUserStorage.java:340).",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 109792,
+   "cached_input_tokens": 87817,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 872,
+   "reasoning_output_tokens": 162
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}

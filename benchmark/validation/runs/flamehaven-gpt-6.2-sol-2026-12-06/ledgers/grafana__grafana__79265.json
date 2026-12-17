@@ -1,0 +1,67 @@
+{
+ "findings": [
+  {
+   "issue": "i1",
+   "path": "pkg/server/wire.go",
+   "line": null,
+   "severity": "Minor",
+   "claim": "pkg/server/wire.go (lines 374-375) still registers anonstore.ProvideAnonDBStore and binds AnonStore. ProvideAnonDBStore now requires an int64 parameter that no Wire provider supplies, and ProvideAnonymousDeviceService builds its own store instead of receiving AnonStore, so wire generation fails or the binding is dead.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "pkg/server/wire.go:374-375 still registers the provider and binds AnonStore, even though pkg/services/anonymous/anonimpl/anonstore/database.go:52 now requires an int64 that the Wire graph does not supply. The binding is unused because pkg/services/anonymous/anonimpl/impl.go:36-43 constructs the store directly from configuration.",
+    "introduced_by_patch": true,
+    "impact": "worth-fixing",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 129971,
+      "cached_input_tokens": 97441,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 959,
+      "reasoning_output_tokens": 106
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  },
+  {
+   "issue": "i7",
+   "path": null,
+   "line": null,
+   "severity": "Minor",
+   "claim": "tagDeviceUI writes the device ID to localCache before calling CreateOrUpdateDevice and does not evict it on ErrDeviceLimitReached. Later requests from a rejected device hit the cache, TagDevice returns nil, and the device bypasses the limit until the cache entry expires.",
+   "evidence": null,
+   "seats": [],
+   "verdict": "fix",
+   "list": "main",
+   "verifier": {
+    "verdict": "confirmed",
+    "reason": "tagDeviceUI caches the device ID before calling CreateOrUpdateDevice and leaves the entry in place when the store returns the newly introduced ErrDeviceLimitReached (pkg/services/anonymous/anonimpl/impl.go:87\u201395, pkg/services/anonymous/anonimpl/anonstore/database.go:95\u2013116). Until the 29-minute entry expires, requests with the same device ID hit the cache, TagDevice returns nil, and Authenticate grants anonymous access (pkg/services/anonymous/anonimpl/impl.go:42, :83\u201385, :144\u2013150, pkg/services/anonymous/anonimpl/client.go:44\u201358).",
+    "introduced_by_patch": true,
+    "impact": "blocks-merge",
+    "cost_usd": 0,
+    "usage": {
+     "type": "turn.completed",
+     "usage": {
+      "input_tokens": 128282,
+      "cached_input_tokens": 114224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 494,
+      "reasoning_output_tokens": 0
+     }
+    },
+    "cli": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+   }
+  }
+ ],
+ "coverage": "pooled issues; severity and verdict are placeholders"
+}

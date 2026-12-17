@@ -1,0 +1,20 @@
+{
+ "verdict": "confirmed",
+ "reason": "The audit-log endpoint enables advanced pagination at src/sentry/api/endpoints/organization_auditlogs.py:82, and the parser preserves the -10 offset in 0:-10:0 at src/sentry/utils/cursors.py:59. The new paginator passes that offset directly into the queryset slice at src/sentry/api/paginator.py:880\u2013882, and Django's ValueError bypasses the BadPaginationError handler at src/sentry/api/base.py:540 and becomes an HTTP 500 at src/sentry/api/base.py:328. [Django 5.2.1 QuerySet source](https://github.com/django/django/blob/5.2.1/django/db/models/query.py#L373-L387)",
+ "introduced_by_patch": true,
+ "impact": "blocks-merge",
+ "cost_usd": 0,
+ "usage": {
+  "type": "turn.completed",
+  "usage": {
+   "input_tokens": 191900,
+   "cached_input_tokens": 155623,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1244,
+   "reasoning_output_tokens": 122
+  }
+ },
+ "cli": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "high"
+}
