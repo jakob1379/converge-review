@@ -40,8 +40,9 @@ prefix: `delegate-review`, `requesting-code-review`, `ponytail-review` and
 
 1. **Pin the inputs.** Choose the base once. Write the whole change, including
    uncommitted and untracked files, to one patch file outside the repo
-   (`git diff <base>`, plus `git diff --no-index /dev/null <file>` per untracked
-   file). Record the spec or plan path, or the literal "no spec". Every dispatch
+   (`git diff --no-ext-diff <base>`, plus
+   `git diff --no-ext-diff --no-index /dev/null <file>` per untracked file).
+   Record the spec or plan path, or the literal "no spec". Every dispatch
    reviews that patch file — the seats otherwise disagree on what a diff is
    (workspace, `BASE..HEAD`, merge-base).
 2. **Run the gate.** Discover the project's own checks — CI workflows, task
@@ -70,12 +71,12 @@ prefix: `delegate-review`, `requesting-code-review`, `ponytail-review` and
    round's review surface. Never fix by adding an abstraction a reviewer merely
    speculated about. Re-run the gate.
 6. **Rounds 2+: scoped re-review.** Write the fix diff (the head the last review
-   saw → now) to a patch file. Dispatch fresh agents on the correctness seats
-   only, each with the fix patch and the accepted findings, unattributed. Each
-   verdicts every finding addressed or not, and reports new breakage inside the
-   fix diff only. Issues in code the fix did not touch go to the ledger as
-   non-blocking, not into the loop. Fresh agents every round — one that saw
-   round N will rubber-stamp round N+1.
+   saw → now) to a patch file with the commands from step 1. Dispatch fresh
+   agents on the correctness seats only, each with the fix patch and the
+   accepted findings, unattributed. Each verdicts every finding addressed or
+   not, and reports new breakage inside the fix diff only. Issues in code the
+   fix did not touch go to the ledger as non-blocking, not into the loop. Fresh
+   agents every round — one that saw round N will rubber-stamp round N+1.
 
 ## Override block
 
