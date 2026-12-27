@@ -71,12 +71,13 @@ prefix: `delegate-review`, `requesting-code-review`, `ponytail-review` and
    round's review surface. Never fix by adding an abstraction a reviewer merely
    speculated about. Re-run the gate.
 6. **Rounds 2+: scoped re-review.** Write the fix diff (the head the last review
-   saw → now) to a patch file, again with `--no-ext-diff`. Dispatch fresh agents
-   on the correctness seats only, each with the fix patch and the accepted
-   findings, unattributed. Each verdicts every finding addressed or not, and
-   reports new breakage inside the fix diff only. Issues in code the fix did not
-   touch go to the ledger as non-blocking, not into the loop. Fresh agents every
-   round — one that saw round N will rubber-stamp round N+1.
+   saw → now, new files included) to a patch file, again with `--no-ext-diff`.
+   Dispatch fresh agents on the correctness seats only, each with the fix patch
+   and the accepted findings, unattributed. Each verdicts every finding
+   addressed or not, and reports new breakage inside the fix diff only. Issues
+   in code the fix did not touch go to the ledger as non-blocking, not into the
+   loop. Fresh agents every round — one that saw round N will rubber-stamp round
+   N+1.
 
 ## Override block
 
