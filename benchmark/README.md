@@ -609,6 +609,13 @@ grouping 4.54 USD; verifiers on 1,109 issues 367.91 USD (Fable) and 139.11 USD (
 
 Not committed: `vendor/`, `repos/`, `work/`, `.env`, `judge_proxy.log`, `repos.log`.
 
+Most tracked files are raw data in `cache/`, `out/`, `replay/` and `verify/`. To list the rest, from the
+repository root (`git grep` takes the same path arguments):
+
+```bash
+git ls-files -- . ':!benchmark/cache' ':!benchmark/out' ':!benchmark/replay' ':!benchmark/verify'
+```
+
 ## Gaps in this directory's docs
 
 - `docs/adr/` is empty.
